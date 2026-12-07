@@ -65,7 +65,6 @@ class MuridController extends Controller
      */
     public function update(MuridUpdateRequest $request, murid $murid):RedirectResponse
     {
-        
         $murid->update($request->validated());
         return redirect()->route('murids.index', $request->boolean('modal') ? ['modal' => 1] : [])
             ->with('success', 'Data Murid sudah diperbarui.');
