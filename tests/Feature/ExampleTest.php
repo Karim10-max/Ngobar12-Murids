@@ -115,31 +115,36 @@ class ExampleTest extends TestCase
             ->assertSee('Logout')
             ->assertSee('Rayon')
             ->assertSee('Rombel')
-            ->assertSee('data-modal-link');
+            ->assertSee(route('murids.create'), false)
+            ->assertDontSee('data-bs-toggle="modal"')
+            ->assertDontSee('onclick="return confirm');
 
         $this->get(route('rayons.index'))
             ->assertOk()
-            ->assertSee('data-modal-link');
+            ->assertSee(route('rayons.create'), false)
+            ->assertDontSee('data-bs-toggle="modal"');
 
         $this->get(route('rombels.index'))
             ->assertOk()
-            ->assertSee('data-modal-link');
+            ->assertSee(route('rombels.create'), false)
+            ->assertDontSee('data-bs-toggle="modal"');
     }
 
-    public function test_resource_forms_render_inside_the_bootstrap_modal(): void
+    public function test_resource_forms_render_as_regular_pages_without_modal_parameters(): void
     {
         $this->actingAs(User::factory()->create());
 
-        $this->get(route('rayons.create', ['modal' => 1]))
+        $this->get(route('rayons.create'))
             ->assertOk()
-            ->assertSee('action="http://localhost/rayons?modal=1"', false)
-            ->assertDontSee('navbarSupportedContent');
+            ->assertSee('action="http://localhost/rayons"', false)
+            ->assertSee('navbar-expand')
+            ->assertDontSee('resourceModal');
 
-        $rayon = Rayon::create(['nama_rayon' => 'Rayon Modal']);
+        $rayon = Rayon::create(['nama_rayon' => 'Rayon Test']);
 
-        $this->put(route('rayons.update', ['rayon' => $rayon, 'modal' => 1]), [
-            'nama_rayon' => 'Rayon Modal Updated',
-        ])->assertRedirect(route('rayons.index', ['modal' => 1]));
+        $this->put(route('rayons.update', $rayon), [
+            'nama_rayon' => 'Rayon Test Updated',
+        ])->assertRedirect(route('rayons.index'));
     }
 
     public function test_authenticated_user_can_log_out(): void

@@ -11,9 +11,41 @@
             <div class="alert alert-danger">{{ $value }}</div>
         @endsession
 
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <a class="btn btn-success" href="{{ route('rombels.create') }}" data-bs-toggle="modal" data-bs-target="#resourceModal" data-modal-link>NEW</a>
+           <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+  new
+</button>
         </div>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{{ route('rombels.store') }}" method="POST">
+            @csrf
+            <div class="mb-3">
+                <label for="nama_rayon" class="form-label"><strong>Rombel:</strong></label>
+                <input type="text" id="nama_rayon" name="nama_rombel"
+                    value="{{ old('nama_rombel') }}"
+                    class="form-control @error('nama_rombel') is-invalid @enderror">
+                @error('nama_rombel')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Understood</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
 
         <table class="table table-bordered table-striped mt-4">
             <thead>
@@ -30,8 +62,8 @@
                         <td>{{ $rombel->nama_rombel }}</td>
                         <td>
                             <form action="{{ route('rombels.destroy', $rombel) }}" method="POST">
-                                <a class="btn btn-info btn-sm" href="{{ route('rombels.show', $rombel) }}" data-bs-toggle="modal" data-bs-target="#resourceModal" data-modal-link>Show</a>
-                                <a class="btn btn-primary btn-sm" href="{{ route('rombels.edit', $rombel) }}" data-bs-toggle="modal" data-bs-target="#resourceModal" data-modal-link>Edit</a>
+                                <a class="btn btn-info btn-sm" href="{{ route('rombels.show', $rombel) }}">Show</a>
+                                <a class="btn btn-primary btn-sm" href="{{ route('rombels.edit', $rombel) }}">Edit</a>
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>

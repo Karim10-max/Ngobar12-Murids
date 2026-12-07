@@ -35,7 +35,7 @@ class RayonController extends Controller
     {
         Rayon::create($request->validated());
 
-        return redirect()->route('rayons.index', $request->boolean('modal') ? ['modal' => 1] : [])
+        return redirect()->route('rayons.index')
             ->with('success', 'Data Rayon berhasil ditambahkan.');
     }
 
@@ -62,7 +62,7 @@ class RayonController extends Controller
     {
         $rayon->update($request->validated());
 
-        return redirect()->route('rayons.index', $request->boolean('modal') ? ['modal' => 1] : [])
+        return redirect()->route('rayons.index')
             ->with('success', 'Data Rayon berhasil diupdate.');
     }
 

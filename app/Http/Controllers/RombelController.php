@@ -34,7 +34,7 @@ class RombelController extends Controller
     {
         Rombel::create($request->validated());
 
-        return redirect()->route('rombels.index', $request->boolean('modal') ? ['modal' => 1] : [])
+        return redirect()->route('rombels.index')
             ->with('success', 'Data Rombel berhasil ditambahkan.');
     }
 
@@ -60,7 +60,7 @@ class RombelController extends Controller
     public function update(RombelUpdateRequest $request, Rombel $rombel)
     {
         $rombel->update($request->validated());
-        return redirect()->route('rombels.index', $request->boolean('modal') ? ['modal' => 1] : [])
+        return redirect()->route('rombels.index')
             ->with('success', 'Data Rombel berhasil diupdate.');
     }
 

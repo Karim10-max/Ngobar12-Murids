@@ -4,7 +4,7 @@
 <div class="card mt-5">
     <h2 class="card-header">Tambah Rombel</h2>
     <div class="card-body">
-        <form action="{{ route('rombels.store', request()->boolean('modal') ? ['modal' => 1] : []) }}" method="POST">
+        <form action="{{ route('rombels.store') }}" method="POST">
             @csrf
             <div class="mb-3">
                 <label for="nama_rombel" class="form-label"><strong>Rombel:</strong></label>
@@ -16,7 +16,7 @@
                 @enderror
             </div>
             <button type="submit" class="btn btn-success">Simpan</button>
-            <a href="{{ route('rombels.index', request()->boolean('modal') ? ['modal' => 1] : []) }}" class="btn btn-secondary">Kembali</a>
+            <a href="{{ route('rombels.index') }}" class="btn btn-secondary">Kembali</a>
         </form>
     </div>
 </div>

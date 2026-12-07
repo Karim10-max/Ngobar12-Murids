@@ -3,7 +3,7 @@
 <div class="card mt-5">
     <h2 class="card-header">Edit Rombel</h2>
     <div class="card-body">
-        <form action="{{ route('rombels.update', request()->boolean('modal') ? ['rombel' => $rombel, 'modal' => 1] : $rombel) }}" method="POST">
+        <form action="{{ route('rombels.update', $rombel) }}" method="POST">
             @csrf
             @method('PUT')
             <div class="mb-3">
@@ -16,7 +16,7 @@
                 @enderror
             </div>
             <button type="submit" class="btn btn-primary">Perbarui</button>
-            <a href="{{ route('rombels.index', request()->boolean('modal') ? ['modal' => 1] : []) }}" class="btn btn-secondary">Kembali</a>
+            <a href="{{ route('rombels.index') }}" class="btn btn-secondary">Kembali</a>
         </form>
     </div>
 </div>

@@ -5,7 +5,7 @@
   <h2 class="card-header">Add New Murid</h2>
   <div class="card-body">
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-        <a class="btn btn-primary btn-sm" href="{{ route('murids.index', request()->boolean('modal') ? ['modal' => 1] : []) }}"><i class="fa fa-arrow-left"></i> Back</a>
+        <a class="btn btn-primary btn-sm" href="{{ route('murids.index') }}"><i class="fa fa-arrow-left"></i> Back</a>
     </div>
     <form action="{{ route('murids.store', request()->boolean('modal') ? ['modal' => 1] : []) }}" method="POST">
         @csrf

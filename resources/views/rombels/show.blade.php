@@ -8,7 +8,7 @@
             <dt class="col-sm-3">Rombel</dt>
             <dd class="col-sm-9">{{ $rombel->nama_rombel }}</dd>
         </dl>
-        <a href="{{ route('rombels.index', request()->boolean('modal') ? ['modal' => 1] : []) }}" class="btn btn-secondary">Kembali</a>
+        <a href="{{ route('rombels.index') }}" class="btn btn-secondary">Kembali</a>
     </div>
 </div>
 @endsection
