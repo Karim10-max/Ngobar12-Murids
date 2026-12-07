@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('layouts.app')
 
 @section('content')
 <div class="card mt-5">
@@ -8,7 +8,7 @@
             <dt class="col-sm-3">Rayon</dt>
             <dd class="col-sm-9">{{ $rayon->nama_rayon }}</dd>
         </dl>
-        <a href="{{ route('rayons.index') }}" class="btn btn-secondary">Kembali</a>
+        <a href="{{ route('rayons.index', request()->boolean('modal') ? ['modal' => 1] : []) }}" class="btn btn-secondary">Kembali</a>
     </div>
 </div>
 @endsection

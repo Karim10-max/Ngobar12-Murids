@@ -38,7 +38,8 @@ class MuridController extends Controller
     public function store(MuridStoreRequest $request)
     {
         Murid::create($request->validated());
-        return redirect()->route('murids.index')->with('success', 'Data Murid sudah ditambahkan.');
+        return redirect()->route('murids.index', $request->boolean('modal') ? ['modal' => 1] : [])
+            ->with('success', 'Data Murid sudah ditambahkan.');
     }
 
     /**
@@ -66,7 +67,8 @@ class MuridController extends Controller
     {
         
         $murid->update($request->validated());
-        return redirect()->route('murids.index')->with('success', 'Data Murid sudah diperbarui.');
+        return redirect()->route('murids.index', $request->boolean('modal') ? ['modal' => 1] : [])
+            ->with('success', 'Data Murid sudah diperbarui.');
     }
 
     /**

@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('layouts.app')
 @section('content')
 
 <div class="card mt-5">
@@ -6,10 +6,10 @@
     <div class="card-body">
 
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-        <a class="btn btn-primary btn-sm" href="{{ route('murids.index') }}"><i class="fa fa-arrow-left"></i> Back</a>
+        <a class="btn btn-primary btn-sm" href="{{ route('murids.index', request()->boolean('modal') ? ['modal' => 1] : []) }}"><i class="fa fa-arrow-left"></i> Back</a>
     </div>
 
-    <form action="{{ route('murids.update',$murid->id) }}" method="POST">
+    <form action="{{ route('murids.update', request()->boolean('modal') ? ['murid' => $murid->id, 'modal' => 1] : $murid->id) }}" method="POST">
         @csrf
         @method('PUT')
 

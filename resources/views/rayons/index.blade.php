@@ -1,5 +1,5 @@
 
-@extends('layout')
+@extends('layouts.app')
 
 @section('content')
 <div class="card mt-5">
@@ -8,9 +8,12 @@
         @session('success')
             <div class="alert alert-success">{{ $value }}</div>
         @endsession
+        @session('error')
+            <div class="alert alert-danger">{{ $value }}</div>
+        @endsession
 
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <a class="btn btn-success" href="{{ route('rayons.create') }}">NEW</a>
+            <a class="btn btn-success" href="{{ route('rayons.create') }}" data-bs-toggle="modal" data-bs-target="#resourceModal" data-modal-link>NEW</a>
         </div>
 
         <table class="table table-bordered table-striped mt-4">
@@ -28,8 +31,8 @@
                         <td>{{ $Rayon->nama_rayon }}</td>
                         <td>
                             <form action="{{ route('rayons.destroy', $Rayon) }}" method="POST">
-                                <a class="btn btn-info btn-sm" href="{{ route('rayons.show', $Rayon) }}">Show</a>
-                                <a class="btn btn-primary btn-sm" href="{{ route('rayons.edit', $Rayon) }}">Edit</a>
+                                <a class="btn btn-info btn-sm" href="{{ route('rayons.show', $Rayon) }}" data-bs-toggle="modal" data-bs-target="#resourceModal" data-modal-link>Show</a>
+                                <a class="btn btn-primary btn-sm" href="{{ route('rayons.edit', $Rayon) }}" data-bs-toggle="modal" data-bs-target="#resourceModal" data-modal-link>Edit</a>
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus data {{ $Rayon->nama_rayon }}')">Delete</button>
