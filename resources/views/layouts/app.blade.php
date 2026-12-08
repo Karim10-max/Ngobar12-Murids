@@ -30,12 +30,14 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('murids.index') }}">Murid</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('rayons.index') }}">Rayon</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('rombels.index') }}">Rombel</a>
-                            </li>
+                            @if (Auth::user()->role === 'admin')
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('rayons.index') }}">Rayon</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('rombels.index') }}">Rombel</a>
+                                </li>
+                            @endif
                         @endauth
                     </ul>
 

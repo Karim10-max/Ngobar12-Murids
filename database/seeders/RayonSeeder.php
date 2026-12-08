@@ -20,7 +20,7 @@ class RayonSeeder extends Seeder
         'Tarkal 3',
         'Tarkal 2',
         'Tarkal 1',
-        'Bales',
+        'Bales',            
         'Kadungora',
         'Garteng',
         'Al Ikrom 1',
