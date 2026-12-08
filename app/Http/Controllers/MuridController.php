@@ -18,8 +18,10 @@ class MuridController extends Controller
      */
     public function index():View
     {
-        $murids = Murid::latest()->paginate(5);
-        return view('murids.index', compact('murids'))->with('i', (request()->input('page', 1) - 1) * 5);
+        $murids = Murid::latest()->paginate();
+        $rombels = Rombel::orderBy('nama_rombel')->get();
+        $rayons = Rayon::orderBy('nama_rayon')->get();
+        return view('murids.index', compact('murids', 'rombels', 'rayons'))->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
     /**
@@ -38,7 +40,8 @@ class MuridController extends Controller
     public function store(MuridStoreRequest $request)
     {
         Murid::create($request->validated());
-        return redirect()->route('murids.index')->with('success', 'Data Murid sudah ditambahkan.');
+        return redirect()->route('murids.index')
+            ->with('success', 'Data Murid sudah ditambahkan.');
     }
 
     /**
@@ -65,7 +68,8 @@ class MuridController extends Controller
     public function update(MuridUpdateRequest $request, murid $murid):RedirectResponse
     {
         $murid->update($request->validated());
-        return redirect()->route('murids.index')->with('success', 'Data Murid sudah diperbarui.');
+        return redirect()->route('murids.index')
+            ->with('success', 'Data Murid sudah diperbarui.');
     }
 
     /**

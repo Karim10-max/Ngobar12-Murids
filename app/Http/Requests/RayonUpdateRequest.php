@@ -23,7 +23,7 @@ class RayonUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_rombel' => 'required'
+            'nama_rayon' => 'required|string|max:255'
         ];
     }
 }

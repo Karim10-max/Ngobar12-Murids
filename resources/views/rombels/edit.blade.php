@@ -1,5 +1,4 @@
-@extends('layout')
-
+@extends('layouts.app')
 @section('content')
 <div class="card mt-5">
     <h2 class="card-header">Edit Rombel</h2>

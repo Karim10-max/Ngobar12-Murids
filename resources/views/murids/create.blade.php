@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('layouts.app')
 @section('content')
 
 <div class="card mt-5">
@@ -7,7 +7,7 @@
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
         <a class="btn btn-primary btn-sm" href="{{ route('murids.index') }}"><i class="fa fa-arrow-left"></i> Back</a>
     </div>
-    <form action="{{ route('murids.store') }}" method="POST">
+    <form action="{{ route('murids.store', request()->boolean('modal') ? ['modal' => 1] : []) }}" method="POST">
         @csrf
         <div class="mb-3">
             <label for="inputNis" class="form-label"><strong>Nis:</strong></label>
