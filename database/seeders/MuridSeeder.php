@@ -12,7 +12,7 @@ class MuridSeeder extends Seeder
     /**
  	* Run the database seeds.
  	*
- 	* @return void
+ 	* @`ret`urn void
  	*/
     public function run()
     {
