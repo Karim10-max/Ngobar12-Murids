@@ -20,7 +20,7 @@ class RombelSeeder extends Seeder
         'X PPLG',
         'X TKJ',
         'X PMN',
-        'x HTL',
+        'X HTL',
         'XI PPLG',
         'XI TKJ',
         'XI PMN',
